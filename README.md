@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/Language-Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
 </p>
 
-A structured learning, research, and development repository exploring **Agentic AI systems**—AI applications that can reason about goals, plan tasks, use tools, interact with external systems, and evaluate their own progress.
+A hands-on learning, research, and development repository for **Agentic AI**. It now includes a runnable Python starter package: an OpenAI-compatible model client, tool registry, bounded agent loop, planning, memory, a RAG baseline, a multi-agent pipeline, examples, and tests.
 
 The goal of this repository is to build a strong practical and conceptual foundation, moving from core concepts to reliable, useful agent-based applications.
 
@@ -62,10 +62,10 @@ A useful agent is not simply an LLM with a long prompt. It requires a well-desig
 |---|---|---|
 | 01 | Python and API foundations | Build basic AI-enabled applications |
 | 02 | LLM fundamentals and prompting | Work with model APIs and structured outputs |
-| 03 | Tool calling and workflows | Build agents that use external tools |
-| 04 | Planning and reasoning patterns | Decompose and execute multi-step tasks |
-| 05 | Memory and context engineering | Build stateful conversational agents |
-| 06 | Embeddings, vector search, and RAG | Create knowledge-grounded agents |
+| 03 | Tool calling and workflows | Build agents that use external tools (implemented) |
+| 04 | Planning and reasoning patterns | Decompose and execute multi-step tasks (starter implementation) |
+| 05 | Memory and context engineering | Build stateful conversational agents (in-memory starter) |
+| 06 | Embeddings, vector search, and RAG | Create knowledge-grounded agents (lexical RAG baseline) |
 | 07 | Agent frameworks and orchestration | Develop modular agent workflows |
 | 08 | Multi-agent systems | Coordinate specialized agents |
 | 09 | Evaluation, security, and reliability | Test and improve agent behaviour |
@@ -113,10 +113,10 @@ Projects will be added as they are developed.
 
 | Project | Description | Status |
 |---|---|---|
-| Basic LLM Assistant | A simple assistant using an LLM API | Planned |
-| Tool-Using Agent | An agent that selects and calls tools | Planned |
-| Research Assistant | A research workflow with retrieval and source references | Planned |
-| RAG Knowledge Assistant | A question-answering system over custom documents | Planned |
+| Basic Tool-Using Agent | Calls calculator/time tools through an LLM API | Implemented |
+| RAG Demo | Retrieves relevant local text snippets | Implemented |
+| Multi-Agent Pipeline | Sequential researcher, critic, and writer roles | Starter implementation |
+| Agent Evaluation Suite | Unit tests for core building blocks | Starter tests |
 | Multi-Agent Research Workflow | Multiple specialized agents collaborating on a task | Planned |
 | Agent Evaluation Suite | Experiments for measuring quality and reliability | Planned |
 
@@ -134,7 +134,7 @@ The tools below are areas of exploration, not a claim that every framework is al
 
 ## Repository Structure
 
-The repository will grow incrementally. A suggested structure is:
+The repository combines topic-based learning notes with a runnable Python package:
 
 ```text
 Agentic-AI/
@@ -156,7 +156,7 @@ Agentic-AI/
 ├── experiments/
 ├── notes/
 ├── resources/
-└── requirements.txt
+├── src/agentic_ai/\n│   ├── agent.py\n│   ├── models.py\n│   ├── tools.py\n│   ├── planning.py\n│   ├── memory.py\n│   ├── rag.py\n│   └── multi_agent.py\n├── examples/\n├── tests/\n├── docs/\n├── pyproject.toml\n└── requirements.txt
 ```
 
 ## Getting Started
@@ -175,13 +175,13 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install dependencies when a `requirements.txt` is available:
+Install the project dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-For experiments that use model APIs, store credentials in environment variables. **Never commit API keys, passwords, access tokens, or private data to GitHub.**
+Run the offline demos and tests (no API key needed):\n\n```bash\npython examples/offline_demo.py\npython examples/rag_demo.py\npytest\n```\n\nTo run the live tool-using agent, copy `.env.example` to `.env`, add your API key and model settings, then run:\n\n```bash\nset -a && source .env && set +a\npython examples/basic_agent.py\n```\n\nThe client supports OpenAI-compatible `/chat/completions` endpoints. **Never commit API keys, passwords, access tokens, or private data to GitHub.**
 
 ## Learning Principles
 
