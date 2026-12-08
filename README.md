@@ -178,10 +178,10 @@ source .venv/bin/activate
 Install the project dependencies:
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt\npip install -e .
 ```
 
-Run the offline demos and tests (no API key needed):\n\n```bash\npython examples/offline_demo.py\npython examples/rag_demo.py\npytest\n```\n\nTo run the live tool-using agent, copy `.env.example` to `.env`, add your API key and model settings, then run:\n\n```bash\nset -a && source .env && set +a\npython examples/basic_agent.py\n```\n\nThe client supports OpenAI-compatible `/chat/completions` endpoints. **Never commit API keys, passwords, access tokens, or private data to GitHub.**
+Run the offline demos and tests (no API key needed; install the package in editable mode first):\n\n```bash\npython examples/offline_demo.py\npython examples/rag_demo.py\npytest\n```\n\nTo run the live tool-using agent, copy `.env.example` to `.env`, add your API key and model settings, then run:\n\n```bash\nset -a && source .env && set +a\npython examples/basic_agent.py\n```\n\nThe client supports OpenAI-compatible `/chat/completions` endpoints. **Never commit API keys, passwords, access tokens, or private data to GitHub.**
 
 ## Learning Principles
 
