@@ -1,0 +1,6 @@
+# Core utilities
+python-dotenv>=1.0.1
+pydantic>=2.8.0
+httpx>=0.27.0
+
+# Add model-provider SDKs and agent frameworks only when a project needs them.
